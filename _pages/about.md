@@ -1,13 +1,12 @@
 ---
 permalink: /
-title: "About Me"
-author_profile: true
-redirect_from: 
+layout: home
+title: "About"
+redirect_from:
   - /about/
   - /about.html
 ---
 
-I'm an NLP-er focused on LLM evaluation and model reliability. Currently at **Truveta**, I design evaluation frameworks and LLM-as-judge pipelines — including reference architecture other teams have adopted to build their own evaluation systems. Previously at **Norstella** and **Harvard Medical School / Boston Children's Hospital**, I built domain-adapted extraction and evaluation systems for real-world, high-stakes data.
+I build evaluation systems for language models and study what makes them trustworthy. At **Truveta** I designed the organisation's first LLM-as-judge pipeline for information extraction. It is now the reference architecture other teams use for their own evaluation systems, and it doubles as a training-data engine for teacher and student models.
 
-I received my MS in Computer Science from **UMass Amherst**, where I was part of the **IESL Lab**, working on continual learning and language generation. Before that, I got my Bachelors in Information Systems from **Singapore Management University**, where I first learned how to blend technical research with real-world product thinking.
-
+Before that I built domain-adapted extraction systems for high-stakes, low-resource settings at **Norstella** and at **Harvard Medical School & Boston Children's Hospital**, where my work on intermediate-domain fine-tuning was published at BioNLP @ ACL. I did my M.S. in Computer Science at **UMass Amherst**, in Andrew McCallum's **Information Extraction and Synthesis Lab (IESL)**, working on domain adaptation, continual learning and language generation.

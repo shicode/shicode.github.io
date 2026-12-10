@@ -1,0 +1,76 @@
+# Single source of truth for the homepage and CV page.
+name: Shilpa Suresh
+role: Machine Learning Engineer at Truveta
+tagline: >-
+  I work on evaluating language models: how to tell whether a model's output can be trusted,
+  and how to make the measurement itself trustworthy. Much of that work is in health,
+  where the cost of a wrong answer is high.
+photo: /images/profile_pic_2024.jpg
+cv_pdf: "/files/Shilpa Suresh_Aug_2026_Resume.pdf"
+
+links:
+  - { label: Email, url: "mailto:shilpa15397@gmail.com", text: "shilpa15397@gmail.com" }
+  - { label: Google Scholar, url: "https://scholar.google.com/citations?user=bxOChP0AAAAJ&hl=en" }
+  - { label: GitHub, url: "https://github.com/shicode" }
+  - { label: LinkedIn, url: "https://www.linkedin.com/in/shilpa-suresh" }
+  - { label: X, url: "https://x.com/shilpa15397" }
+
+interests:
+  - title: Evaluation methodology
+    text: >-
+      LLM-as-judge systems and the question underneath them: when can an automated evaluator stand in
+      for expert review, and how do you know it still can?
+  - title: Reliability under domain shift
+    text: >-
+      Making models hold up where data is scarce, noisy and specialised, using weak supervision,
+      intermediate-domain fine-tuning and continued pre-training.
+  - title: Evaluation as training signal
+    text: >-
+      Closing the loop: using the same judge pipeline to curate supervision for teacher models
+      and to evaluate the students trained on it.
+
+news:
+  - { date: "Dec 2026", html: 'Published an <a href="/neurips-2026/">interactive guide to NeurIPS 2026</a> for evaluation and health AI researchers.' }
+  - { date: "Oct 2025", html: "Joined <b>Truveta</b> as an ML Engineer, building the evaluation stack for LLM information extraction." }
+  - { date: "2024", html: "Received the Norstella Innovation Recognition Award." }
+  - { date: "Jul 2023", html: 'Presented <a href="https://aclanthology.org/2023.bionlp-1.29/">InterDAPT</a> at BioNLP @ ACL 2023 in Toronto.' }
+
+publications:
+  - title: "Intermediate Domain Finetuning for Weakly Supervised Domain-adaptive Clinical NER"
+    authors: "<b>Shilpa Suresh</b>, Nazgol Tavabi, Shahriar Golchin, Leah Gilreath, Rafael Garcia-Andujar, Alexander Kim, Joseph Murray, Blake Bacevich, Ata Kiapour"
+    venue: "BioNLP Workshop @ ACL"
+    year: 2023
+    tldr: "InterDAPT: an intermediate fine-tuning step that helps language models adapt to narrow domains with small, noisy, weakly labelled data."
+    links:
+      - { label: Paper, url: "https://aclanthology.org/2023.bionlp-1.29/" }
+      - { label: PDF, url: "https://aclanthology.org/2023.bionlp-1.29.pdf" }
+      - { label: BibTeX, url: "https://aclanthology.org/2023.bionlp-1.29.bib" }
+  - title: "Improved Latent Tree Induction with Distant Supervision via Span Constraints"
+    authors: "Zhiyang Xu, Andrew Drozdov, Jay Yoon Lee, Tim O'Gorman, Subendhu Rongali, Dylan Finkbeiner, <b>Shilpa Suresh</b>, Mohit Iyyer, Andrew McCallum"
+    venue: "EMNLP"
+    year: 2021
+    tldr: "A small number of span constraints used as distant supervision substantially improves DIORA, a strong unsupervised constituency parser."
+    links:
+      - { label: Paper, url: "https://aclanthology.org/2021.emnlp-main.395/" }
+      - { label: arXiv, url: "https://arxiv.org/abs/2109.05112" }
+      - { label: BibTeX, url: "https://aclanthology.org/2021.emnlp-main.395.bib" }
+  - title: "Can a chatbot read your mind? Domain and Answer Adaptive Task-oriented Question Generation through Meta-Learning"
+    authors: "<b>Shilpa Suresh</b>"
+    venue: "WiML Workshop @ NeurIPS"
+    year: 2018
+    tldr: "Meta-learning for task-oriented question generation that adapts to new domains and answer types."
+    links: []
+
+experience:
+  - { when: "2025 –", org: "Truveta", role: "Machine Learning Engineer III",
+      text: "Built the organisation's first LLM-as-judge pipeline for information extraction, now the reference architecture other teams use for their own evaluation systems. Cut model shipping time from about three months to under one by replacing manual review as the bottleneck." }
+  - { when: "2023 – 25", org: "Norstella", role: "NLP Data Scientist",
+      text: "Led NLP for real-world data: domain-adapted LLM pipelines for extraction and the organisation's first large-scale, multi-purpose diagnosis models over longitudinal records." }
+  - { when: "2022 – 23", org: "Harvard Medical School & Boston Children's Hospital", role: "NLP Research Engineer",
+      text: "Domain-adaptable extraction models under data scarcity with weak supervision, continued pre-training and fine-tuning. Published InterDAPT at BioNLP @ ACL." }
+  - { when: "2020 – 22", org: "University of Massachusetts Amherst", role: "M.S. Computer Science · IESL",
+      text: "Research in NLP and machine learning for domain adaptation, continual learning and language generation." }
+  - { when: "2015 – 19", org: "Singapore Management University", role: "B.Sc. Information Systems & Analytics", text: "" }
+
+service:
+  - "Program committee and reviewer, NLP-OSS Workshop at EMNLP (2020, 2023)"

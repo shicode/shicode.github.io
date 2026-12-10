@@ -1,0 +1,22 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{% assign p = site.data.profile %}
+{% if page.title and page.layout != "home" %}{% assign doc_title = page.title | append: " · " | append: p.name %}{% else %}{% assign doc_title = p.name | append: " · LLM evaluation and reliability" %}{% endif %}
+{% assign doc_desc = page.excerpt | default: page.description | default: p.tagline | strip_html | strip_newlines | truncate: 200 %}
+<title>{{ doc_title }}</title>
+<meta name="description" content="{{ doc_desc | escape }}">
+<meta name="author" content="{{ p.name }}">
+<meta property="og:title" content="{{ doc_title | escape }}">
+<meta property="og:description" content="{{ doc_desc | escape }}">
+<meta property="og:type" content="{% if page.layout == 'home' %}profile{% else %}article{% endif %}">
+<meta property="og:url" content="{{ page.url | absolute_url }}">
+<meta property="og:image" content="{{ p.photo | absolute_url }}">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="{{ page.url | absolute_url }}">
+<link rel="icon" href="{{ '/images/favicon-32x32.png' | relative_url }}" sizes="32x32">
+<link rel="apple-touch-icon" href="{{ '/images/apple-touch-icon.png' | relative_url }}">
+<link rel="alternate" type="application/atom+xml" title="{{ p.name }}" href="{{ '/feed.xml' | relative_url }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">

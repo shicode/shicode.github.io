@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+{% include site/head.html %}
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":{{ site.data.profile.name | jsonify }},"jobTitle":"Machine Learning Engineer","worksFor":{"@type":"Organization","name":"Truveta"},"alumniOf":["University of Massachusetts Amherst","Singapore Management University"],"url":{{ site.url | jsonify }},"sameAs":[{% for l in site.data.profile.links %}{% unless l.label == "Email" %}{{ l.url | jsonify }}{% unless forloop.last %},{% endunless %}{% endunless %}{% endfor %}]}</script>
+</head>
+<body>
+{% assign p = site.data.profile %}
+{% include site/header.html %}
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <h1>{{ p.name }}</h1>
+      <p class="statement">{{ p.tagline }}</p>
+      <p class="role">{{ p.role }}. Previously Harvard Medical School &amp; Boston Children's Hospital, and Norstella. M.S. Computer Science, UMass Amherst.</p>
+      <div class="links">
+        <a class="primary" href="{{ p.cv_pdf | relative_url }}">CV (PDF)</a>
+        {% for l in p.links %}<a href="{{ l.url }}"{% if l.text %} title="{{ l.text }}"{% endif %}>{{ l.label }}</a>{% endfor %}
+      </div>
+    </div>
+    <img src="{{ p.photo | relative_url }}" alt="Portrait of {{ p.name }}" width="168" height="168">
+  </section>
+
+  <section class="block prose" id="about" aria-label="About">
+{{ content }}
+  </section>
+
+  <section class="block" id="research">
+    <h2>Research interests</h2>
+    <div class="interests">
+      {% for i in p.interests %}<div class="interest"><h3>{{ i.title }}</h3><p>{{ i.text }}</p></div>{% endfor %}
+    </div>
+  </section>
+
+  <section class="block" id="news">
+    <h2>News</h2>
+    <ul class="rows">
+      {% for n in p.news %}<li><span class="when">{{ n.date }}</span><span class="what">{{ n.html }}</span></li>{% endfor %}
+    </ul>
+  </section>
+
+  <section class="block" id="publications">
+    <h2>Publications</h2>
+    <ol class="pubs">
+      {% for pub in p.publications %}
+      <li class="pub">
+        <div class="venue">{{ pub.venue }}<span>{{ pub.year }}</span></div>
+        <div>
+          {% if pub.links.size > 0 %}<a class="title" href="{{ pub.links[0].url }}">{{ pub.title }}</a>{% else %}<span class="title">{{ pub.title }}</span>{% endif %}
+          <div class="authors">{{ pub.authors }}</div>
+          {% if pub.tldr %}<div class="tldr">{{ pub.tldr }}</div>{% endif %}
+          {% if pub.links.size > 0 %}<div class="plinks">{% for l in pub.links %}<a href="{{ l.url }}">{{ l.label }}</a>{% endfor %}</div>{% endif %}
+        </div>
+      </li>
+      {% endfor %}
+    </ol>
+  </section>
+
+  <section class="block" id="writing">
+    <h2>Writing</h2>
+    {% include site/feature.html %}
+    {% include site/postlist.html skip_guide=true %}
+  </section>
+
+  <section class="block" id="experience">
+    <h2>Experience &amp; education</h2>
+    <ul class="rows">
+      {% for e in p.experience %}<li><span class="when">{{ e.when }}</span><span class="what"><span class="org">{{ e.org }}</span> <span class="sub">· {{ e.role }}</span>{% if e.text != "" %}<div class="detail">{{ e.text }}</div>{% endif %}</span></li>{% endfor %}
+    </ul>
+  </section>
+
+  <section class="block" id="service">
+    <h2>Service</h2>
+    <ul class="rows">{% for s in p.service %}<li><span class="when">Reviewing</span><span class="what">{{ s }}</span></li>{% endfor %}</ul>
+  </section>
+</main>
+{% include site/footer.html %}
+</body>
+</html>

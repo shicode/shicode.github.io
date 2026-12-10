@@ -1,0 +1,7 @@
+{% assign p = site.data.profile %}
+<footer class="site">
+  <div class="wrap">
+    <span>© {{ site.time | date: "%Y" }} {{ p.name }}</span>
+    <span>{% for l in p.links %}{% unless l.label == "Email" %}<a href="{{ l.url }}">{{ l.label }}</a>{% unless forloop.last %} · {% endunless %}{% endunless %}{% endfor %}</span>
+  </div>
+</footer>

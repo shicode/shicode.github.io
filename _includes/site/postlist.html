@@ -1,0 +1,5 @@
+<ul class="rows">
+{% for post in site.posts %}{% unless post.url contains 'neurips-2026-guide' and include.skip_guide %}
+  <li><span class="when">{{ post.date | date: "%b %Y" }}</span><span class="what"><a href="{{ post.url | relative_url }}">{{ post.title }}</a>{% if post.excerpt %}<div class="detail">{{ post.excerpt | strip_html | truncate: 160 }}</div>{% endif %}</span></li>
+{% endunless %}{% endfor %}
+</ul>
