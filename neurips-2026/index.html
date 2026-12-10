@@ -40,6 +40,7 @@ header { display: flex; flex-direction: column; gap: 4px; padding-bottom: 4px; }
 .eyebrow { font-family: var(--mono); font-size: 12.5px; color: var(--muted); text-transform: lowercase; }
 h1 { margin: 4px 0 0; font-family: var(--display); font-size: 40px; line-height: 1.12; font-weight: 500; letter-spacing: -0.8px; text-wrap: balance; }
 .lede { margin: 10px 0 0; font-size: 18px; color: var(--muted); }
+.hello { margin: 14px 0 0; padding-left: 14px; border-left: 2px solid var(--accent); font-size: 16.5px; font-style: italic; color: var(--muted); }
 .toc { display: flex; flex-wrap: wrap; gap: 6px; }
 .toc { gap: 4px 18px; } .toc a { font-family: var(--mono); font-size: 13px; color: var(--muted); text-decoration: none; } .toc a:hover { color: var(--accent); }
 article { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 18px; display: flex; flex-direction: column; gap: 10px; min-width: 0; scroll-margin-top: 12px; }
@@ -153,6 +154,7 @@ footer { font-family: var(--mono); font-size: 12.5px; color: var(--muted); borde
     <div class="eyebrow" id="eyebrow"></div>
     <h1 id="title"></h1>
     <p class="lede" id="lede"></p>
+    <p class="hello" id="hello" hidden>As a student, I remember feeling like a fish out of water trying to make sense of research papers. So I&rsquo;ve added paper breakdowns with the technical terms explained. I hope they make this overview more accessible to newcomers, whether to this world or just to this neighbourhood.</p>
   </header>
   <main id="main"></main>
   <footer id="foot">
@@ -265,6 +267,7 @@ function renderList(ed, isDive) {
   $('title').textContent = isDive ? (ed.title || 'Company deep dive') : TITLE;
   $('eyebrow').textContent = isDive ? (ed.eyebrow || '') : D.eyebrow;
   $('lede').textContent = isDive ? (ed.intro || '') : LEDE;
+  $('hello').hidden = !!isDive;
   const box = $('main'); box.replaceChildren();
   const wrap = el('div'); wrap.style.cssText = 'display:flex;flex-direction:column;gap:12px';
   const cards = ed.cards || [];
@@ -302,7 +305,7 @@ function renderList(ed, isDive) {
 }
 
 function shell(c, h1) {
-  $('title').textContent = h1; $('eyebrow').textContent = c.meta || ''; $('lede').textContent = '';
+  $('title').textContent = h1; $('eyebrow').textContent = c.meta || ''; $('lede').textContent = ''; $('hello').hidden = true;
   document.title = c.title + ' · ' + TITLE;
   const box = $('main'); box.replaceChildren();
   const wrap = el('div'); wrap.style.cssText = 'display:flex;flex-direction:column;gap:12px';
