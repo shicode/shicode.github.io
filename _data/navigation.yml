@@ -9,8 +9,11 @@ main:
       - title: "Evolving Opinions"
         url: /evolving-opinions/
 
+  - title: "NeurIPS 2026 Guide"
+    url: /neurips-2026/
+
   - title: "Talks"
-    url: /talks/    
+    url: /talks/
     
 
     
