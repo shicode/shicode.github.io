@@ -8,71 +8,22 @@
 {% assign p = site.data.profile %}
 {% include site/header.html %}
 <main class="wrap">
-  <section class="hero">
-    <div>
-      <h1>{{ p.name }}</h1>
-      <p class="statement">{{ p.tagline }}</p>
-      <p class="role">{{ p.role }}. Previously Harvard Medical School &amp; Boston Children's Hospital, and Norstella. M.S. Computer Science, UMass Amherst.</p>
-      <div class="links">
-        <a class="primary" href="{{ p.cv_pdf | relative_url }}">CV (PDF)</a>
-        {% for l in p.links %}<a href="{{ l.url }}"{% if l.text %} title="{{ l.text }}"{% endif %}>{{ l.label }}</a>{% endfor %}
-      </div>
-    </div>
-    <img src="{{ p.photo | relative_url }}" alt="Portrait of {{ p.name }}" width="168" height="168">
+  <h1>{{ p.name }}</h1>
+  <div class="intro">
+{{ p.intro | markdownify }}
+  </div>
+
+  <section class="q" aria-labelledby="qh">
+    <span class="label" id="qh">questions i keep coming back to</span>
+    <ol class="questions">{% for q in p.questions %}<li>{{ q }}</li>{% endfor %}</ol>
   </section>
 
-  <section class="block prose" id="about" aria-label="About">
-{{ content }}
+  <section class="writing" aria-labelledby="wh">
+    <span class="label" id="wh">writing</span>
+    {% include site/postlist.html %}
   </section>
 
-  <section class="block" id="research">
-    <h2>Research interests</h2>
-    <div class="interests">
-      {% for i in p.interests %}<div class="interest"><h3>{{ i.title }}</h3><p>{{ i.text }}</p></div>{% endfor %}
-    </div>
-  </section>
-
-  <section class="block" id="news">
-    <h2>News</h2>
-    <ul class="rows">
-      {% for n in p.news %}<li><span class="when">{{ n.date }}</span><span class="what">{{ n.html }}</span></li>{% endfor %}
-    </ul>
-  </section>
-
-  <section class="block" id="publications">
-    <h2>Publications</h2>
-    <ol class="pubs">
-      {% for pub in p.publications %}
-      <li class="pub">
-        <div class="venue">{{ pub.venue }}<span>{{ pub.year }}</span></div>
-        <div>
-          {% if pub.links.size > 0 %}<a class="title" href="{{ pub.links[0].url }}">{{ pub.title }}</a>{% else %}<span class="title">{{ pub.title }}</span>{% endif %}
-          <div class="authors">{{ pub.authors }}</div>
-          {% if pub.tldr %}<div class="tldr">{{ pub.tldr }}</div>{% endif %}
-          {% if pub.links.size > 0 %}<div class="plinks">{% for l in pub.links %}<a href="{{ l.url }}">{{ l.label }}</a>{% endfor %}</div>{% endif %}
-        </div>
-      </li>
-      {% endfor %}
-    </ol>
-  </section>
-
-  <section class="block" id="writing">
-    <h2>Writing</h2>
-    {% include site/feature.html %}
-    {% include site/postlist.html skip_guide=true %}
-  </section>
-
-  <section class="block" id="experience">
-    <h2>Experience &amp; education</h2>
-    <ul class="rows">
-      {% for e in p.experience %}<li><span class="when">{{ e.when }}</span><span class="what"><span class="org">{{ e.org }}</span> <span class="sub">· {{ e.role }}</span>{% if e.text != "" %}<div class="detail">{{ e.text }}</div>{% endif %}</span></li>{% endfor %}
-    </ul>
-  </section>
-
-  <section class="block" id="service">
-    <h2>Service</h2>
-    <ul class="rows">{% for s in p.service %}<li><span class="when">Reviewing</span><span class="what">{{ s }}</span></li>{% endfor %}</ul>
-  </section>
+  <p class="elsewhere">{% for l in p.links %}<a href="{{ l.url }}">{{ l.label | downcase }}</a><span class="sep">·</span>{% endfor %}<a href="{{ '/cv/' | relative_url }}">cv</a></p>
 </main>
 {% include site/footer.html %}
 </body>

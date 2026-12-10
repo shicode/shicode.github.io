@@ -1,7 +1,4 @@
 {% assign p = site.data.profile %}
 <footer class="site">
-  <div class="wrap">
-    <span>© {{ site.time | date: "%Y" }} {{ p.name }}</span>
-    <span>{% for l in p.links %}{% unless l.label == "Email" %}<a href="{{ l.url }}">{{ l.label }}</a>{% unless forloop.last %} · {% endunless %}{% endunless %}{% endfor %}</span>
-  </div>
+  <div class="wrap"><div class="in">© {{ site.time | date: "%Y" }} {{ p.name }} · <a href="{{ '/feed.xml' | relative_url }}">rss</a></div></div>
 </footer>

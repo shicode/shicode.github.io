@@ -1,0 +1,28 @@
+---
+title: "About"
+permalink: /about/
+layout: page-clean
+---
+{% assign p = site.data.profile %}
+<p>I'm a machine learning engineer at Truveta, where I work on evaluation for language models. Most of that is LLM-as-judge systems for information extraction: deciding when a model's output can be trusted without a person checking it, and building the evidence that the judge itself can be trusted. The same pipeline now also produces training data for the models it grades, which raises its own measurement questions.</p>
+<p>Before Truveta I was a research engineer at Harvard Medical School and Boston Children's Hospital, working on extraction from clinical text with very little labelled data. That work, on intermediate-domain fine-tuning for weakly supervised NER, was published at the BioNLP workshop at ACL 2023. I did my M.S. in Computer Science at UMass Amherst, in the Information Extraction and Synthesis Lab, and my undergraduate degree at Singapore Management University.</p>
+<p>I'm most interested in evaluation as a measurement problem: construct validity, how much an automated judge agrees with experts and where that agreement breaks, and how to spend a limited budget of expert review. The best way to reach me is <a href="mailto:shilpa15397@gmail.com">email</a>.</p>
+
+<h2>Publications</h2>
+<ol class="pubs">
+{% for pub in p.publications %}<li>
+  <div class="t">{% if pub.links.size > 0 %}<a href="{{ pub.links[0].url }}">{{ pub.title }}</a>{% else %}{{ pub.title }}{% endif %}</div>
+  <div class="a">{{ pub.authors }}</div>
+  <div class="v">{{ pub.venue }}{% for l in pub.links %}<a href="{{ l.url }}">{{ l.label }}</a>{% endfor %}</div>
+</li>
+{% endfor %}</ol>
+
+<h2>Experience</h2>
+<ul class="lines">
+{% for e in p.experience %}<li><span class="when">{{ e.when }}</span><span>{{ e.org }} <span class="role">· {{ e.role }}</span></span></li>
+{% endfor %}</ul>
+
+<h2>Service</h2>
+<ul class="lines">{% for s in p.service %}<li><span class="when">reviewing</span><span>{{ s }}</span></li>{% endfor %}</ul>
+
+<p style="margin-top:40px"><a class="cvpdf" href="{{ '/cv/' | relative_url }}">Full CV →</a></p>

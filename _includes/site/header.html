@@ -1,12 +1,11 @@
 {% assign p = site.data.profile %}
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="{{ '/' | relative_url }}">{{ p.name }}</a>
+    <a class="brand" href="{{ '/' | relative_url }}">shilpa suresh</a>
     <nav class="nav" aria-label="Main">
-      <a href="{{ '/#research' | relative_url }}">Research</a>
-      <a href="{{ '/#publications' | relative_url }}">Publications</a>
-      <a href="{{ '/writing/' | relative_url }}"{% if page.url == '/writing/' or page.collection == 'posts' %} aria-current="page"{% endif %}>Writing</a>
-      <a href="{{ '/cv/' | relative_url }}"{% if page.url == '/cv/' %} aria-current="page"{% endif %}>CV</a>
+      <a href="{{ '/writing/' | relative_url }}"{% if page.url == '/writing/' or page.collection == 'posts' %} aria-current="page"{% endif %}>writing</a>
+      <a href="{{ '/about/' | relative_url }}"{% if page.url == '/about/' %} aria-current="page"{% endif %}>about</a>
+      <a href="{{ '/cv/' | relative_url }}"{% if page.url == '/cv/' %} aria-current="page"{% endif %}>cv</a>
     </nav>
   </div>
 </header>

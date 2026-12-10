@@ -1,5 +1,15 @@
-<ul class="rows">
-{% for post in site.posts %}{% unless post.url contains 'neurips-2026-guide' and include.skip_guide %}
-  <li><span class="when">{{ post.date | date: "%b %Y" }}</span><span class="what"><a href="{{ post.url | relative_url }}">{{ post.title }}</a>{% if post.excerpt %}<div class="detail">{{ post.excerpt | strip_html | truncate: 160 }}</div>{% endif %}</span></li>
-{% endunless %}{% endfor %}
+{%- comment -%} Posts merged with profile.writing_extra, newest first. {%- endcomment -%}
+{%- assign extras = site.data.profile.writing_extra -%}
+{%- assign shown = "" -%}
+<ul class="posts">
+{%- for post in site.posts -%}
+  {%- assign pd = post.date | date: "%Y%m%d" | plus: 0 -%}
+  {%- for x in extras -%}{%- assign xd = x.date | date: "%Y%m%d" | plus: 0 -%}{%- unless shown contains x.url -%}{%- if xd > pd -%}
+  <li><span class="when">{{ x.date | date: "%b %Y" }}</span><span><a href="{{ x.url | relative_url }}">{{ x.title }}</a>{% if x.note %}<span class="note">{{ x.note }}</span>{% endif %}</span></li>
+  {%- assign shown = shown | append: x.url -%}{%- endif -%}{%- endunless -%}{%- endfor %}
+  <li><span class="when">{{ post.date | date: "%b %Y" }}</span><span><a href="{{ post.url | relative_url }}">{{ post.title }}</a></span></li>
+{%- endfor -%}
+{%- for x in extras -%}{%- unless shown contains x.url %}
+  <li><span class="when">{{ x.date | date: "%b %Y" }}</span><span><a href="{{ x.url | relative_url }}">{{ x.title }}</a>{% if x.note %}<span class="note">{{ x.note }}</span>{% endif %}</span></li>
+{%- endunless -%}{%- endfor %}
 </ul>
