@@ -10,9 +10,9 @@ intro: |
   I write here about the rapidly shifting world of Evals, Health AI, and my evolving opinions on the space. I'm particularly interested in the parts of the real-world applied research that don't get enough attention but keep the industry afloat.
 
 questions:
-  - "When can an LLM judge replace expert review, and what should make you stop trusting it?"
-  - "Why do models that look fine on benchmarks fall apart on specialised, real-world data?"
-  - "If one pipeline both grades a model and generates its training data, what are you actually measuring?"
+  - "How do we evaluate the evaluators? At what point does the evaluation systems become too circular?"
+  - "Some decisions can only be made by humans, not to ensure correctness, but to decide what should be considered to be correct on an ongoing basis. So how do we figure out what and when decision policies might need to change?"
+  - "Clinical Evals in the open research sphere is predominantly Safety Research in the Clinical domain. Is the evals research that focuses on replicating expert clinical judgement built over time and experience living in the shadows?"
 
 # Writing that isn't a Jekyll post (shown alongside posts).
 writing_extra:
