@@ -3,11 +3,11 @@ name: Shilpa Suresh
 cv_pdf: "/files/Shilpa Suresh_Aug_2026_Resume.pdf"
 
 intro: |
-  Hi, I'm Shilpa. I build evaluation systems for language models at Truveta, mostly LLM-as-judge pipelines for information extraction, and the harder question behind them: when an automated judge can stand in for an expert, and how you'd know when it stops being able to.
+  Hi, I'm Shilpa. I work on evaluation systems for Health AI at Truveta, building LLM-as-a-judge evaluators that stay aligned with clinical experts on noisy, real-world data.
 
-  Before this I worked on NLP for clinical data at Harvard Medical School and Boston Children's Hospital, which is where I learned how differently models behave once the data gets messy and the stakes get real. I did my M.S. at UMass Amherst, in the Information Extraction and Synthesis Lab.
+  Before this, I worked on clinical NLP research at Harvard Medical School and Boston Children's Hospital. And long before that, I was in grad school at UMass Amherst, in IESL, working on continual learning.
 
-  I write here about evaluation: what our numbers actually measure, and where they break.
+  I write here about the rapidly shifting world of evals and Health AI, and my evolving opinions on it: the parts of real-world applied research that don't get enough attention but keep the industry afloat.
 
 questions:
   - "When can an LLM judge replace expert review, and what should make you stop trusting it?"
